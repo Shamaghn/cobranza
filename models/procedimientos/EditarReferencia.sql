@@ -1,0 +1,24 @@
+DELIMITER //
+
+CREATE PROCEDURE EditarReferencia_almacenado(
+    IN p_Customer_ID VARCHAR(30),
+    IN p_NOMBRE_REF_1 VARCHAR(60),
+    IN p_TELEF_REF_1 VARCHAR(10),
+    IN p_NOMBRE_REF_2 VARCHAR(60),
+    IN p_TELEF_REF_2 VARCHAR(10),
+    IN p_NOMBRE_REF_3 VARCHAR(60),
+    IN p_TELEF_REF_3 VARCHAR(10)
+)
+BEGIN
+    UPDATE asignacionmovil 
+    SET 
+        NOMBRE_REF_1 = p_NOMBRE_REF_1, 
+        TELEF_REF_1 = p_TELEF_REF_1,
+        NOMBRE_REF_2 = p_NOMBRE_REF_2, 
+        TELEF_REF_2 = p_TELEF_REF_2,
+        NOMBRE_REF_3 = p_NOMBRE_REF_3, 
+        TELEF_REF_3 = p_TELEF_REF_3
+    WHERE CUSTOMER_ID = p_Customer_ID;
+END //
+
+DELIMITER ;

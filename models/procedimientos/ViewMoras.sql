@@ -1,0 +1,20 @@
+DELIMITER //
+
+CREATE or REPLACE PROCEDURE MORA5_PROCEDIMIENTO (
+    IN p_CodigoEmpleado VARCHAR(20)
+)
+BEGIN
+SELECT A.COD_ID, A.CUSTOMER_ID, A.CLIENTE, A.MORA, A.BILLCYCLE, A.SALDO
+    FROM asignacionmovil A
+    INNER JOIN MORASM M ON A.CUSTOMER_ID = M.CUSTOMER_ID
+    WHERE M.CodigoEmpleado = p_CodigoEmpleado
+    AND A.MORA  > 120
+    AND NOT EXISTS (
+        SELECT G.customer
+        FROM Gestiones G
+        WHERE G.customer = M.CUSTOMER_ID
+    )
+    LIMIT 50;
+END //
+
+DELIMITER ;
